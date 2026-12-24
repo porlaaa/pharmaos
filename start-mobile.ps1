@@ -1,0 +1,22 @@
+param(
+ [Parameter(Mandatory)][string]$PrivateIPv4,
+ [Parameter(Mandatory)][string]$Certificate,
+ [Parameter(Mandatory)][string]$PrivateKey
+)
+$ErrorActionPreference='Stop'
+$env:PHARMA_PHONE_IP=$PrivateIPv4
+$env:PHARMA_PHONE_CERT=(Resolve-Path -LiteralPath $Certificate).Path
+$env:PHARMA_PHONE_KEY=(Resolve-Path -LiteralPath $PrivateKey).Path
+$env:VITE_API_BASE='/api/v1'
+try {
+ if([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port | Where-Object {$_ -in 5173,3000,8443}){throw 'A demo port is busy. Preserve any existing session.'}
+ if(-not (Test-Path "$PSScriptRoot/frontend/node_modules/@zxing/browser")){
+ npm.cmd --prefix "$PSScriptRoot/frontend" ci --ignore-scripts --no-fund --no-audit
+ if($LASTEXITCODE){throw 'Install failed'}
+ }
+ npm.cmd --prefix "$PSScriptRoot/frontend" run build
+ if($LASTEXITCODE){throw 'Build failed'}
+ & "$PSScriptRoot/start-local.ps1"
+} finally {
+ Remove-Item Env:PHARMA_PHONE_IP,Env:PHARMA_PHONE_CERT,Env:PHARMA_PHONE_KEY,Env:VITE_API_BASE -ErrorAction SilentlyContinue
+}

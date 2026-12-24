@@ -1,0 +1,46 @@
+name: pharmaos-dev
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: pharmaos_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?local only}
+    volumes:
+      - devdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  init:
+    build: .
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./scripts:/app/backend/scripts:ro
+      - ./local.sql:/app/backend/local.sql:ro
+      - ../database/schema.sql:/app/database/schema.sql:ro
+      - ../database/seeds/demo.sql:/app/database/seeds/demo.sql:ro
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      APP_PASS: ${PGPASSWORD:?64 hex required}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?required}
+    command: ["node","backend/scripts/docker-init.cjs"]
+  api:
+    build: .
+    network_mode: service:db
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      PGHOST: 127.0.0.1
+      PGDATABASE: pharmaos_dev
+      PGUSER: pharma_api
+      PGPASSWORD: ${PGPASSWORD:?required}
+      BIND_HOST: 0.0.0.0
+      JWT_SECRET: ${JWT_SECRET:?required}
+volumes:
+  devdata:

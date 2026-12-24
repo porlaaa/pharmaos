@@ -1,0 +1,19 @@
+# คู่มือ PharmaOS
+
+เริ่มที่ [วิธีเปิดระบบในเครื่อง](../README.md) แล้วเลือกหัวข้อตามงาน
+
+| งาน | เอกสาร |
+| --- | --- |
+| ใช้งานหน้าร้าน | [ภาพรวม](PharmaOS-Overview-TH.pdf) · [คู่มือผู้ใช้](PharmaOS-Customer-Guide-TH.pdf) · [สแกนบนมือถือ](mobile-scanning.md) |
+| ตรวจขั้นตอนธุรกิจ | [คลังและล็อต](inventory-workflows.md) · [การเงิน](financial-workflows.md) · [สถานะฟังก์ชัน](foundation-checklist.md) |
+| พัฒนาเว็บ | [โครงสร้างหน้าจอและการทดสอบ](../frontend/README.md) · [ภาพหน้าจอ](screens/) |
+| เชื่อม API | [เปิด API](../backend/README.md) · [สถาปัตยกรรม](backend-architecture.md) · [สิทธิ์](authentication.md) · [รายการ API](api-reference.md) · [ทดสอบ](backend-testing.md) |
+| ออกแบบฐานข้อมูล | [โครงสร้าง](database-architecture.md) · [ERD](database-erd.md) · [พจนานุกรม](database-dictionary.md) · [ทดสอบ](database-testing.md) |
+| วางแผนเปลี่ยนฐาน | [แผนพัฒนา](database-development-roadmap.md) · [เปรียบเทียบฐาน](database-gap-analysis.md) · [แผนย้าย](database-migration-plan.md) |
+| ดูแลระบบ | [ความปลอดภัย](database-security.md) · [สำรองและกู้คืน](database-backup-recovery.md) · [แนวทาง AWS](aws-deployment.md) |
+
+## ขอบเขตเอกสาร
+
+เอกสารนี้อธิบายระบบสำหรับพัฒนาและทดลอง การตรวจระบบจริงต้องยืนยัน SSH host, EC2 instance, CA ของภูมิภาค และสิทธิ์ของบัญชีตรวจสอบเฉพาะก่อนเชื่อมต่อด้วย verify-full ต้องตรวจ catalog ก่อนออกแบบการเปลี่ยนแปลง และขออนุมัติแผนพร้อม checksum การสำรอง การซ้อมกู้คืน งบเวลา transaction และ lock วิธีตรวจผล และวิธีย้อนกลับ
+
+คู่มือเชื่อมต่อเฉพาะเครื่อง สคริปต์ที่ระบุปลายทางจริง รายงานภายใน และคีย์อยู่ภายนอก Git
