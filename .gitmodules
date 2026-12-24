@@ -1,0 +1,12 @@
+[submodule "backend"]
+	path = backend
+	url = https://github.com/porlaaa/pharmaos-backend.git
+[submodule "database"]
+	path = database
+	url = https://github.com/porlaaa/pharmaos-database.git
+[submodule "infrastructure"]
+	path = infrastructure
+	url = https://github.com/porlaaa/pharmaos-infrastructure.git
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/porlaaa/pharmaos-frontend.git

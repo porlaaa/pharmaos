@@ -24,13 +24,13 @@ QR Payment พักไว้ตามคำขอ
 | งานตาม Roadmap | ผลและหลักฐาน |
 |---|---|
 | 1 ตรวจ RDS | รอยืนยันปลายทาง ตัวตน EC2, SSH host key, CA ภูมิภาคและบัญชีตรวจสอบเฉพาะ ยังไม่ได้เชื่อมต่อ |
-| 2 วิเคราะห์ช่องว่าง | [รายการเทียบ](database-gap-analysis.md) ยังไม่มี catalog จริง จึงสรุปไม่ได้ว่าขาดตารางใด |
-| 3 ERD | ✓ [แผนภาพ](database-erd.md) ผ่าน Mermaid parser 10 ไฟล์ ยังไม่ได้ตรวจภาพทุกความสัมพันธ์ |
-| 4 Data Dictionary | มี [พจนานุกรมของแบบจำลอง](database-dictionary.md) ยังไม่ได้รับรองความครบถ้วนเทียบ RDS |
+| 2 วิเคราะห์ช่องว่าง | [รายการเทียบ](https://github.com/porlaaa/pharmaos-database/blob/main/docs/database-gap-analysis.md) ยังไม่มี catalog จริง จึงสรุปไม่ได้ว่าขาดตารางใด |
+| 3 ERD | ✓ [แผนภาพ](https://github.com/porlaaa/pharmaos-database/blob/main/docs/database-erd.md) ผ่าน Mermaid parser 10 ไฟล์ ยังไม่ได้ตรวจภาพทุกความสัมพันธ์ |
+| 4 Data Dictionary | มี [พจนานุกรมของแบบจำลอง](https://github.com/porlaaa/pharmaos-database/blob/main/docs/database-dictionary.md) ยังไม่ได้รับรองความครบถ้วนเทียบ RDS |
 | 5 Schema และ constraints | ✓ PostgreSQL 17.12 ในเครื่องตรวจพบ 93 ตาราง 6 views 229 FK 385 indexes ผ่าน check และ validate ไม่มีการเปลี่ยน DDL รอบนี้ |
 | 6 Migration | ซ้อม local migration 3 ขั้นผ่าน [แผนฐานจริง](database-migration-plan.md) ยังต้องสำรอง ซ้อมกู้คืน ทบทวน checksum และงบเวลา transaction/lock ก่อนอนุมัติ |
 | 7 Seed | ✓ รัน demo.sql สองครั้งในฐานจำลองผ่าน |
-| 8 Backend | ✓ [NestJS และ pg](backend-architecture.md) ผ่าน lint, typecheck, build และสร้าง [API reference](api-reference.md) |
+| 8 Backend | ✓ [NestJS และ pg](backend-architecture.md) ผ่าน lint, typecheck, build และสร้าง [API reference](https://github.com/porlaaa/pharmaos-backend/blob/main/docs/api-reference.md) |
 | 9 Authentication และ RBAC | ✓ ทดสอบหมุน refresh token ออกจากระบบ สิทธิ์ ขอบเขตองค์กรและสาขาในเครื่อง |
 | 10 Product & Medicine | ✓ เพิ่มค้นหาชื่อสารสำคัญในทะเบียนและ POS ทดสอบภาษาไทยและยาหลายส่วนประกอบ รวมถึงทดสอบเดิมเรื่องบาร์โค้ดซ้ำและ rollback |
 | 11 Inventory | ✓ ทดสอบ FEFO จอง โอน นับ ปรับ ล็อตถูกบล็อก และการจองหรือปรับพร้อมกัน ยังต้องแยกขั้นตอนกักกันและปล่อยล็อตจากการเรียกคืน |

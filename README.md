@@ -8,10 +8,10 @@
 
 ## เปิดเดโมครั้งแรก
 
-ติดตั้ง Git, Node.js 22.18 พร้อม npm และใช้ PowerShell บน Windows x64 บัญชี GitHub ต้องมีสิทธิ์อ่าน repository นี้
+ติดตั้ง Git, Node.js 22.18 พร้อม npm และใช้ PowerShell บน Windows x64 บัญชี GitHub ต้องมีสิทธิ์อ่านทั้ง 5 repo สำหรับการ clone แบบครบชุด
 
 ```powershell
-git clone https://github.com/porlaaa/pharmaos.git
+git clone --recurse-submodules https://github.com/porlaaa/pharmaos.git
 Set-Location pharmaos
 .\start-local.ps1
 ```
@@ -27,20 +27,21 @@ Set-Location pharmaos
 
 | โฟลเดอร์ | หน้าที่ | เครื่องมือหลัก |
 | --- | --- | --- |
-| [frontend](frontend/README.md) | หน้าร้าน POS สแกนบาร์โค้ด แดชบอร์ดและงานหลังร้าน | React, TypeScript, Vite |
-| [backend](backend/README.md) | ตรวจสิทธิ์ คำนวณราคา บันทึกธุรกรรมและให้บริการ API | NestJS, Zod, pg |
-| [database](database/README.md) | แบบจำลองข้อมูล SQL ฟังก์ชัน ทริกเกอร์และการทดสอบ | PostgreSQL, Python |
+| [frontend](https://github.com/porlaaa/pharmaos-frontend/blob/main/README.md) | หน้าร้าน POS สแกนบาร์โค้ด แดชบอร์ดและงานหลังร้าน | React, TypeScript, Vite |
+| [backend](https://github.com/porlaaa/pharmaos-backend/blob/main/README.md) | ตรวจสิทธิ์ คำนวณราคา บันทึกธุรกรรมและให้บริการ API | NestJS, Zod, pg |
+| [database](https://github.com/porlaaa/pharmaos-database/blob/main/README.md) | แบบจำลองข้อมูล SQL ฟังก์ชัน ทริกเกอร์และการทดสอบ | PostgreSQL, Python |
+| [infrastructure](https://github.com/porlaaa/pharmaos-infrastructure/blob/main/README.md) | Docker Compose สำหรับเดโมและตัวอย่าง reverse proxy | Docker, Nginx |
 | [docs](docs/README.md) | คู่มือผู้ใช้ สถาปัตยกรรม API และ ERD | Markdown, Mermaid, PDF |
 
-เก็บทั้งสามส่วนใน repo เดียวเพื่อให้ API และ schema ตรงรุ่นกัน แต่ละส่วนมีชุดคำสั่งของตัวเอง `dev.cjs` เชื่อมเว็บกับ API ผ่าน `/api` และเรียกสคริปต์สร้างฐานจำลอง ส่วน `package.json` ที่รากใช้ทดสอบฐานข้อมูล
+แต่ละส่วนเป็น Git repository แยกกัน โดย repo หลักใช้ submodules ล็อก commit ที่ทำงานร่วมกัน ดู [วิธีแก้ไขและอัปเดตแต่ละ repo](docs/repositories.md) `dev.cjs` เชื่อมเว็บกับ API ผ่าน `/api` และเรียกสคริปต์สร้างฐานจำลอง ส่วนชุดทดสอบฐานข้อมูลอยู่ใน database
 
 ## ตรวจงานก่อนส่ง
 
 รันจากรากโปรเจกต์ ใช้ Python 3.11 ขึ้นไปเมื่อต้องสร้าง SQL ใหม่ คำสั่งทดสอบฐานข้อมูลอาจสร้างเอกสารจาก catalog ในเครื่อง ควรตรวจ diff หลังรัน
 
 ```powershell
-npm.cmd ci --ignore-scripts
-npm.cmd test
+npm.cmd --prefix database ci --ignore-scripts
+npm.cmd --prefix database test
 npm.cmd --prefix backend ci --ignore-scripts
 npm.cmd --prefix backend run lint
 npm.cmd --prefix backend run typecheck
@@ -53,4 +54,4 @@ npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run build
 ```
 
-ดู [ทดสอบผ่านเบราว์เซอร์](frontend/README.md) และ [ข้อกำหนดการพัฒนา](AGENTS.md) ห้ามนำคีย์ ไฟล์เชื่อมต่อ รายงานภายใน ข้อมูลลูกค้า หรือสำเนาฐานข้อมูลเข้า Git ห้ามรัน bootstrap หรือ seed บนฐานที่ใช้ร่วมกันหรือ RDS
+ดู [ทดสอบผ่านเบราว์เซอร์](https://github.com/porlaaa/pharmaos-frontend/blob/main/README.md) และ [ข้อกำหนดการพัฒนา](AGENTS.md) ห้ามนำคีย์ ไฟล์เชื่อมต่อ รายงานภายใน ข้อมูลลูกค้า หรือสำเนาฐานข้อมูลเข้า Git ห้ามรัน bootstrap หรือ seed บนฐานที่ใช้ร่วมกันหรือ RDS

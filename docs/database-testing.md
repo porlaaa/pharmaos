@@ -3,9 +3,9 @@
 ใช้ Windows x64, Node 22, Python 3.11 ขึ้นไป รันจาก D:\pharmaos
 
 ```powershell
-npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd --prefix database ci --ignore-scripts --no-audit --no-fund
 python database/scripts/build.py
-npm.cmd test
+npm.cmd --prefix database test
 ```
 
 build.py สร้าง schema.sql, tables.json และไฟล์ซ้อม 3 ขั้นจาก model.txt กับ SQL ฝั่งธุรกิจ เก็บการแก้ที่ต้นฉบับ ไวยากรณ์ model ใช้ ! สำหรับ unique ระดับองค์กร ? สำหรับ nullable และชื่อ table หลังเครื่องหมาย : สำหรับ FK กฎ + คือ unique หลายคอลัมน์ @ คือ composite FK

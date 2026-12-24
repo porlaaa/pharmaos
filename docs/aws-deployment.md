@@ -4,10 +4,10 @@
 
 ## Local Compose
 
-ใช้ backend/compose.yaml บนเครื่องพัฒนาที่ติดตั้ง Docker ตั้งค่า environment เฉพาะ local ตาม [ตัวอย่าง](../backend/.env.example) เลือก POSTGRES_PASSWORD, JWT_SECRET และ PGPASSWORD แยกกัน สุ่ม 32 bytes เป็น hex 64 ตัวสำหรับแต่ละค่า เลือก DEMO_PASSWORD สำหรับ demo-1 ยาว 12 ตัวขึ้นไปไม่เกิน 72 bytes เก็บในไฟล์ backend/.env ที่ Git ละเว้นและจำกัดสิทธิ์อ่าน
+ใช้ infrastructure/compose.yaml บนเครื่องพัฒนาที่ติดตั้ง Docker ตั้งค่า environment เฉพาะ local ตาม [ตัวอย่าง](https://github.com/porlaaa/pharmaos-backend/blob/main/.env.example) เลือก POSTGRES_PASSWORD, JWT_SECRET และ PGPASSWORD แยกกัน สุ่ม 32 bytes เป็น hex 64 ตัวสำหรับแต่ละค่า เลือก DEMO_PASSWORD สำหรับ demo-1 ยาว 12 ตัวขึ้นไปไม่เกิน 72 bytes เก็บในไฟล์ infrastructure/.env ที่ Git ละเว้นและจำกัดสิทธิ์อ่าน
 
 ```powershell
-Set-Location D:\pharmaos\backend
+Set-Location D:\pharmaos\infrastructure
 docker compose up --build
 docker compose stop
 ```
@@ -20,4 +20,4 @@ Compose ใช้ network namespace ของ db เพื่อให้ init �
 - ออกแบบ role และ delta ใหม่จาก catalog จริง จำกัด DML รายตารางและคอลัมน์ จำกัดการอ่านข้อมูลบุคคลและฟังก์ชัน ทดสอบ negative permissions และการข้ามสาขาก่อนอนุมัติ ตัวอย่างสิทธิ์ใน local.sql เป็นเพียงจุดเริ่มต้น มี SELECT กว้างและใช้ SECURITY DEFINER ในฐานแยก ห้ามยกไปใช้จริงตรง ๆ
 - ทำ [backup และซ้อม restore](database-backup-recovery.md) ขออนุมัติค่าใช้จ่ายและ checksum เฉพาะ release ก่อนเปลี่ยนจริง ใช้ [แผน migration](database-migration-plan.md) พร้อม preflight, change ที่เขียน ledger และ validate ที่หยุดเมื่อผิดพลาด
 - release.sh (เก็บแยกภายใน) เป็นเครื่องมือสำหรับ DBA บน EC2 เฉพาะชุดที่รองรับ transaction เดียว ตั้ง PGUSER เป็นผู้ทำ migration แยก ตั้ง APPROVED_MANIFEST_SHA256 จากใบอนุมัติ ใช้ SHA256SUMS ที่สร้างจาก sha256sum preflight.sql change.sql validate.sql ตามลำดับ ตรวจ path และเนื้อหาก่อนเรียก sh release.sh กับ directory ที่ล็อกการเขียนแล้ว ไม่มี release ที่อนุมัติในโปรเจกต์
-- Build จาก backend/Dockerfile โดยไม่รวมไฟล์ลับ เปิด API ผ่าน reverse proxy เฉพาะ localhost ใช้ [Nginx snippet](../backend/deploy/nginx.conf) ภายใน TLS server ที่ผ่านการตรวจแล้ว ตั้ง proxy trust ให้ตรงกับระบบจริงก่อนใช้ rate limit ต่อผู้เรียก ทดสอบ CORS, key rotation, logging, health, rollback และขนาด pool รองรับโหลดจริงก่อนเปิดให้บริการ
+- Build จาก backend/Dockerfile โดยไม่รวมไฟล์ลับ เปิด API ผ่าน reverse proxy เฉพาะ localhost ใช้ [Nginx snippet](https://github.com/porlaaa/pharmaos-infrastructure/blob/main/nginx.conf) ภายใน TLS server ที่ผ่านการตรวจแล้ว ตั้ง proxy trust ให้ตรงกับระบบจริงก่อนใช้ rate limit ต่อผู้เรียก ทดสอบ CORS, key rotation, logging, health, rollback และขนาด pool รองรับโหลดจริงก่อนเปิดให้บริการ
