@@ -9,6 +9,12 @@ async function main(){
  if(!pw||pw.length<12||Buffer.byteLength(pw)>72)throw Error('password')
  delete process.env.DEMO_PASSWORD
  const test=process.env.PHARMA_TEST==="1",web=test?35173:5173,api=test?33001:3000
+ const mobile=!test && process.argv.includes('--mobile-https')
+ if(mobile && !(process.env.PHARMA_PHONE_IP && process.env.PHARMA_PHONE_CERT && process.env.PHARMA_PHONE_KEY)){
+  console.error('Mobile HTTPS requires IP, certificate and key. Use start-mobile.ps1.')
+  process.exitCode=1
+  return
+ }
  await Promise.all([check(web),check(api)])
  const cluster=await local(pw)
  let app,vite,phone
@@ -21,7 +27,7 @@ async function main(){
  const root=path.resolve(__dirname,'frontend')
  vite=await createServer({root,server:{port:web,proxy:{'/api':'http://127.0.0.1:'+api}},configFile:path.join(root,'vite.config.ts')})
  await vite.listen()
- if(!test&&process.env.PHARMA_PHONE_IP){
+ if(mobile){
   phone=await require("./backend/scripts/mobile.cjs").mobile(app,{host:process.env.PHARMA_PHONE_IP,cert:process.env.PHARMA_PHONE_CERT,key:process.env.PHARMA_PHONE_KEY})
   console.log("Mobile HTTPS demo ready on port 8443")
  }

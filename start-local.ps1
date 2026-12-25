@@ -1,3 +1,4 @@
+param([switch]$MobileHttps)
 $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
@@ -33,7 +34,9 @@ try {
   if($LASTEXITCODE){throw 'Backend build failed'}
   $secret=Read-Host 'New demo password (12 or more characters, max 72 UTF-8 bytes)' -AsSecureString
   $env:DEMO_PASSWORD=[System.Net.NetworkCredential]::new('', $secret).Password
-  node dev.cjs
+  if ($MobileHttps) { node dev.cjs --mobile-https }
+  else { node dev.cjs }
+  if ($LASTEXITCODE) { throw 'PharmaOS demo exited with an error.' }
 } finally {
   Remove-Item Env:DEMO_PASSWORD -ErrorAction SilentlyContinue
   Pop-Location
