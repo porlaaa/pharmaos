@@ -1,10 +1,11 @@
-# การทำงานกับ Git ทั้ง 5 repo
+# การทำงานกับ Git ทั้ง 6 repo
 
 [pharmaos](https://github.com/porlaaa/pharmaos) เก็บคู่มือ สคริปต์เปิดเดโม และ commit ของแต่ละส่วนที่ทดสอบร่วมกันแล้ว แต่ละ repo มี main และกำหนดสิทธิ์แยกกันได้ การอนุญาตให้อ่าน repo หลักไม่ได้ให้สิทธิ์อ่าน submodules โดยอัตโนมัติ ประวัติเดิมของ repo หลักยังมีโค้ดก่อนแยก จึงควรจำกัดสิทธิ์อ่านประวัติด้วย
 
 | Repo | โฟลเดอร์เมื่อ clone ชุดรวม | สิ่งที่ตรวจแยกได้ |
 | --- | --- | --- |
 | [pharmaos-frontend](https://github.com/porlaaa/pharmaos-frontend) | frontend | lint, typecheck, unit tests, build |
+| [pharmaos-mobile](https://github.com/porlaaa/pharmaos-mobile) | mobile | Expo และ React Native ต้องใช้ frontend และ backend ในชุดรวม |
 | [pharmaos-backend](https://github.com/porlaaa/pharmaos-backend) | backend | lint, typecheck, build, สร้าง API spec |
 | [pharmaos-database](https://github.com/porlaaa/pharmaos-database) | database | สร้าง SQL และทดสอบบน Windows PostgreSQL จำลอง |
 | [pharmaos-infrastructure](https://github.com/porlaaa/pharmaos-infrastructure) | infrastructure | ตรวจการตั้งค่า Compose และ Nginx ในบริบทของชุดรวม |
@@ -19,6 +20,19 @@ git submodule status
 ```
 
 หากเพิ่ง clone โดยลืม submodules ใช้ `git submodule update --init --recursive` หากมีสำเนาก่อนแยก repo ให้ clone ลงโฟลเดอร์ใหม่เพื่อรักษาไฟล์เฉพาะเครื่องในสำเนาเดิม
+
+## เริ่มงาน Mobile
+
+หลัง clone ชุดรวม รันจากรากโปรเจกต์ด้วย Node 22.18
+
+```powershell
+npm --prefix frontend ci
+npm --prefix mobile ci
+npm --prefix mobile run typecheck
+git -C mobile switch -c feature/mobile-search
+```
+
+ดู [คู่มือ Mobile](https://github.com/porlaaa/pharmaos-mobile/blob/main/README.md) สำหรับการเปิดแอปและทดสอบกับ API แยก branch ของแต่ละงานใน repo ที่แก้ แล้วเปิด Pull Request เข้า main ของ repo นั้น เมื่อรวมงานแล้วให้อัปเดต commit ของ submodule ใน repo หลักผ่าน Pull Request อีกครั้ง
 
 ## อัปเดตและส่งงาน
 

@@ -8,7 +8,7 @@
 
 ## เปิดเดโมครั้งแรก
 
-ติดตั้ง Git, Node.js 22.18 พร้อม npm และใช้ PowerShell บน Windows x64 บัญชี GitHub ต้องมีสิทธิ์อ่านทั้ง 5 repo สำหรับการ clone แบบครบชุด
+ติดตั้ง Git, Node.js 22.18 พร้อม npm และใช้ PowerShell บน Windows x64 บัญชี GitHub ต้องมีสิทธิ์อ่านทั้ง 6 repo สำหรับการ clone แบบครบชุด ดู [คู่มือทีมและรายชื่อ repo](docs/repositories.md)
 
 ```powershell
 git clone --recurse-submodules https://github.com/porlaaa/pharmaos.git

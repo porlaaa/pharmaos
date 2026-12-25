@@ -10,3 +10,6 @@
 [submodule "frontend"]
 	path = frontend
 	url = https://github.com/porlaaa/pharmaos-frontend.git
+[submodule "mobile"]
+	path = mobile
+	url = https://github.com/porlaaa/pharmaos-mobile.git
