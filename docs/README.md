@@ -6,6 +6,7 @@
 
 | งาน | เอกสาร |
 | --- | --- |
+| สแกนและลงทะเบียนสินค้า | [Smart Barcode บนมือถือและเว็บ พร้อมผลทดสอบและข้อจำกัด](SMART-BARCODE-TH.md) |
 | ใช้งานหน้าร้าน | [ภาพรวม](PharmaOS-Overview-TH.pdf) · [คู่มือผู้ใช้](PharmaOS-Customer-Guide-TH.pdf) · [สแกนบนมือถือ](mobile-scanning.md) |
 | ตรวจขั้นตอนธุรกิจ | [คลังและล็อต](inventory-workflows.md) · [การเงิน](financial-workflows.md) · [สถานะฟังก์ชัน](foundation-checklist.md) |
 | พัฒนาเว็บ | [โครงสร้างหน้าจอและการทดสอบ](https://github.com/porlaaa/pharmaos-frontend/blob/main/README.md) · [ภาพหน้าจอ](screens) |
