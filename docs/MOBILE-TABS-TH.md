@@ -10,15 +10,15 @@
 | /sales | ประวัติการขาย | pos | 4 |
 | /products | สินค้าและยา | read | 14 |
 | /inventory | คลังสินค้า | inventory | 13 |
-| /purchases | จัดซื้อ | purchase | 5 |
+| /purchases | จัดซื้อ | purchase | 6 |
 | /wholesale | ขายส่ง | wholesale | 8 |
-| /customers | ลูกค้า | customers | 2 |
+| /customers | ลูกค้า | customers | 3 |
 | /finance | การเงิน | finance | 5 |
 | /reports | รายงาน | report | 23 |
 | /admin | พนักงานและสิทธิ์ | admin | 8 |
-| /settings | ตั้งค่าระบบ | admin | 3 |
+| /settings | ตั้งค่าระบบ | admin | 5 |
 
-รวม 11 โมดูล, 85 แท็บ (Dashboard เป็นหน้าเดี่ยว) ไม่รวม Retail POS
+รวม 11 โมดูล, 89 แท็บ (Dashboard เป็นหน้าเดี่ยว) ไม่รวม Retail POS
 
 ## แท็บและการผูก API
 
@@ -61,6 +61,7 @@
 | จัดซื้อ | ผู้จำหน่าย | purchase | suppliers | suppliers | purchase |
 | จัดซื้อ | สินค้าผู้จำหน่าย | purchase | supplier-products | supplier-products | purchase |
 | จัดซื้อ | ประวัติรับสินค้า | purchase | purchases/receipts | — | — |
+| จัดซื้อ | เอกสารตรวจรับสินค้า | purchase | purchases/receipt-documents | — | — |
 | ขายส่งและบัญชี | คำสั่งขายส่ง | wholesale | wholesale/orders | — | — |
 | ขายส่งและบัญชี | ใบจัดสินค้า | wholesale | wholesale/picking | — | — |
 | ขายส่งและบัญชี | ประวัติส่งของ | wholesale | wholesale/deliveries | — | — |
@@ -71,6 +72,7 @@
 | ขายส่งและบัญชี | ใบลดหนี้ | returns | credit-notes | — | — |
 | ลูกค้า | ลูกค้า | customers | customers | customers | customers |
 | ลูกค้า | กลุ่มลูกค้า | customers | customer-groups | customer-groups | customers |
+| ลูกค้า | ประวัติข้อมูลใบอนุญาตลูกค้า (ยังไม่รับรอง) | customers | company/customer-licenses | company/customer-licenses | customers |
 | พนักงานและสิทธิ์ | พนักงาน | admin | admin/employees | — | — |
 | พนักงานและสิทธิ์ | ผู้ใช้ | admin | admin/users | admin/users | admin |
 | พนักงานและสิทธิ์ | บทบาท | admin | admin/roles | admin/roles | admin |
@@ -79,6 +81,8 @@
 | พนักงานและสิทธิ์ | กำหนดสิทธิ์ | admin | admin/role_permissions | admin/grant | admin |
 | พนักงานและสิทธิ์ | มอบหมายสาขา | admin | admin/employee_branch_assignments | admin/assign-branch | admin |
 | พนักงานและสิทธิ์ | ประวัติกิจกรรม | admin | admin/audit_logs | — | — |
+| ตั้งค่าระบบ | ข้อมูลนิติบุคคล | admin | company/profile | company/profile | admin |
+| ตั้งค่าระบบ | ประวัติข้อมูลใบอนุญาตสาขา (ยังไม่รับรอง) | admin | company/branch-licenses | company/branch-licenses | admin |
 | ตั้งค่าระบบ | สาขา | admin | admin/branches | admin/branches | admin |
 | ตั้งค่าระบบ | ตั้งค่าแจ้งเตือน | admin | admin/settings | admin/settings | admin |
 | ตั้งค่าระบบ | เครื่องขาย | pos | cash/registers | cash/registers | pos |

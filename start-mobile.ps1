@@ -1,7 +1,9 @@
 param(
  [Parameter(Mandatory)][string]$PrivateIPv4,
  [Parameter(Mandatory)][string]$Certificate,
- [Parameter(Mandatory)][string]$PrivateKey
+ [Parameter(Mandatory)][string]$PrivateKey,
+ [switch]$Clean,
+ [switch]$Demo
 )
 $ErrorActionPreference='Stop'
 $certPath=(Resolve-Path -LiteralPath $Certificate).Path
@@ -18,7 +20,7 @@ try {
  }
  npm.cmd --prefix "$PSScriptRoot/frontend" run build
  if($LASTEXITCODE){throw 'Build failed'}
- & "$PSScriptRoot/start-local.ps1" -MobileHttps
+ & "$PSScriptRoot/start-local.ps1" -MobileHttps -Clean:$Clean -Demo:$Demo
 } finally {
  Remove-Item Env:PHARMA_PHONE_IP,Env:PHARMA_PHONE_CERT,Env:PHARMA_PHONE_KEY,Env:VITE_API_BASE -ErrorAction SilentlyContinue
 }

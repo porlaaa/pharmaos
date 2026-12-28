@@ -1,5 +1,7 @@
-param([switch]$MobileHttps)
+param([switch]$MobileHttps,[switch]$Clean,[switch]$Demo)
 $ErrorActionPreference='Stop'
+if ($Clean -and $Demo) { throw 'Choose either Clean or Demo, not both.' }
+$useClean=-not $Demo
 Push-Location $PSScriptRoot
 try {
   # Check before building or asking for a new password. Never stop an existing demo.
@@ -8,6 +10,7 @@ try {
     $_.Port -in 5173,3000 -and $_.Address.ToString() -in '127.0.0.1','0.0.0.0','::'
   } | Select-Object -ExpandProperty Port -Unique)
   if ($busy.Count) {
+    if ($useClean) { throw 'An existing session is running. Open it or stop it before creating a new clean onboarding session. No data was changed.' }
     $url = 'http://127.0.0.1:5173'
     if ($busy.Count -eq 2) {
       try {
@@ -32,10 +35,12 @@ try {
   }
   npm.cmd --prefix backend run build
   if($LASTEXITCODE){throw 'Backend build failed'}
-  $secret=Read-Host 'New demo password (12 or more characters, max 72 UTF-8 bytes)' -AsSecureString
+  $secret=Read-Host 'New local administrator password (12 or more characters, max 72 UTF-8 bytes)' -AsSecureString
   $env:DEMO_PASSWORD=[System.Net.NetworkCredential]::new('', $secret).Password
-  if ($MobileHttps) { node dev.cjs --mobile-https }
-  else { node dev.cjs }
+  $launchArgs=@()
+  if ($MobileHttps) { $launchArgs += '--mobile-https' }
+  if ($useClean) { $launchArgs += '--clean' }
+  node dev.cjs @launchArgs
   if ($LASTEXITCODE) { throw 'PharmaOS demo exited with an error.' }
 } finally {
   Remove-Item Env:DEMO_PASSWORD -ErrorAction SilentlyContinue
